@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sorteo Final Boss</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    
+    <div class="contendor"> <h1>Adivina el número</h1>
+        
+        {% if mensaje %}
+            <div class="resultado"> {{ mensaje }}
+            </div>
+            <hr>
+        {% endif %}
+
+        <h3>Veamos cuanto dinero le sobra a riki rikon</h3>
+        
+        <form method="POST">
+            <label class="label">Dinero a desechar:</label>
+            <input type="number" name="premio" step="0.01" required>
+
+            <label class="label">Intento 1:</label>
+            <input type="number" name="n1" min="1" max="100" required>
+
+            <label class="label">Intento 2:</label>
+            <input type="number" name="n2" min="1" max="100" required>
+
+            <label class="label">Último intento:</label>
+            <input type="number" name="n3" min="1" max="100" required>
+
+            <button type="submit" class="boton-formulario">Que comienze el juego 😈</button>
+        </form>
+    </div>
+
+</body>
+</html>
